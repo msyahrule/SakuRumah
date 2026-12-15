@@ -2,7 +2,8 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#142923" />
   <title>SakuRumah — Pencatatan Kas & Tagihan Keluarga</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +27,7 @@
         </div>
       </div>
 
-      <nav class="nav-group">
+      <nav class="nav-group" aria-label="Menu Utama">
         <button class="nav-item active" data-tab="overview">
           <span class="nav-item-left">
             <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
@@ -74,24 +75,27 @@
     <!-- Main Area -->
     <div class="main-wrap">
       <header class="topbar">
-        <div class="cycle-switcher">
-          <button id="btn-prev-cycle" class="cycle-arrow" title="Siklus Sebelumnya">
-            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-          <button id="btn-open-cycle-adjust" class="cycle-label-btn" title="Klik untuk atur tanggal gajian & siklus">
-            <span id="cycle-title-text">Siklus Des 2026</span>
-            <small id="cycle-range-text">01 Des – 31 Des 2026</small>
-          </button>
-          <button id="btn-next-cycle" class="cycle-arrow" title="Siklus Berikutnya">
-            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
+        <div class="topbar-left">
+          <div class="mobile-brand-dot" aria-hidden="true">SR</div>
+          <div class="cycle-switcher">
+            <button id="btn-prev-cycle" class="cycle-arrow" title="Siklus Sebelumnya" aria-label="Siklus Sebelumnya">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button id="btn-open-cycle-adjust" class="cycle-label-btn" title="Klik untuk atur tanggal gajian & siklus">
+              <span id="cycle-title-text">Siklus Des 2026</span>
+              <small id="cycle-range-text">01 Des – 31 Des 2026</small>
+            </button>
+            <button id="btn-next-cycle" class="cycle-arrow" title="Siklus Berikutnya" aria-label="Siklus Berikutnya">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
         </div>
 
         <div class="topbar-actions">
-          <button id="btn-toggle-blur" class="icon-btn" title="Sembunyikan / Tampilkan Nominal">
+          <button id="btn-toggle-blur" class="icon-btn" title="Sembunyikan / Tampilkan Nominal" aria-label="Sensor Nominal">
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
           </button>
-          <button id="btn-lock-app" class="icon-btn hidden" title="Kunci Layar Privasi">
+          <button id="btn-lock-app" class="icon-btn hidden" title="Kunci Layar Privasi" aria-label="Kunci Layar">
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           </button>
           <button id="btn-desktop-quick-add" class="btn btn-primary">
@@ -109,11 +113,11 @@
         <section id="tab-overview" class="view-pane">
           <div id="onboarding-guide" class="onboarding-strip">
             <div class="onboarding-steps">
-              <span><strong>1. Atur Siklus:</strong> Klik tanggal bulan di atas sesuai tanggal gajian.</span>
-              <span><strong>2. Cek Tagihan:</strong> Lihat jadwal jatuh tempo agar tidak terlewat.</span>
-              <span><strong>3. Catat Harian:</strong> Gunakan tombol <strong>Catat Cepat</strong> (3 detik).</span>
+              <span><strong>1. Atur Siklus:</strong> Ketuk tanggal di atas sesuai tanggal gajian.</span>
+              <span><strong>2. Cek Tagihan:</strong> Pantau jatuh tempo agar tidak terlewat.</span>
+              <span><strong>3. Catat Harian:</strong> Gunakan tombol <strong>+</strong> untuk input cepat.</span>
             </div>
-            <button id="btn-dismiss-guide" class="btn btn-outline btn-sm">Tutup Panduan</button>
+            <button id="btn-dismiss-guide" class="btn btn-outline btn-sm">Tutup</button>
           </div>
 
           <div id="urgent-bills-banner" class="alert-banner hidden"></div>
@@ -123,7 +127,7 @@
               <div>
                 <div class="hero-eyebrow">Aman Dibelanjakan (Safe-to-Spend)</div>
                 <div id="hero-safe-spend" class="hero-main-amount num sensitive-num">Rp 0</div>
-                <div id="hero-daily-allowance" style="font-size:12px; color:#9FB3AC; margin-top:4px;">Jatah harian aman: Rp 0 / hari</div>
+                <div id="hero-daily-allowance" class="hero-allowance">Jatah harian aman: Rp 0 / hari</div>
               </div>
               <div class="hero-sub-split">
                 <div class="hero-sub-item">
@@ -132,7 +136,7 @@
                 </div>
                 <div class="hero-sub-item">
                   <span>Tagihan Belum Dibayar</span>
-                  <strong id="hero-unpaid-bills" class="num sensitive-num" style="color:#F6B96E;">Rp 0</strong>
+                  <strong id="hero-unpaid-bills" class="num sensitive-num hero-unpaid-val">Rp 0</strong>
                 </div>
               </div>
             </div>
@@ -140,7 +144,7 @@
             <div class="metric-stack">
               <div class="metric-tile">
                 <span class="metric-tile-label">Pemasukan Siklus</span>
-                <div id="kpi-income" class="metric-tile-val num sensitive-num" style="color:var(--sage);">Rp 0</div>
+                <div id="kpi-income" class="metric-tile-val num sensitive-num text-sage">Rp 0</div>
                 <span id="kpi-income-sub" class="metric-tile-foot">0 catatan masuk</span>
               </div>
               <div class="metric-tile">
@@ -149,7 +153,7 @@
                 <span id="kpi-budget-pct" class="metric-tile-foot">0% dari total anggaran</span>
               </div>
               <div class="metric-tile">
-                <span class="metric-tile-label">Surplus / Arus Bersih</span>
+                <span class="metric-tile-label">Surplus Bersih</span>
                 <div id="kpi-net-flow" class="metric-tile-val num sensitive-num">Rp 0</div>
                 <span id="kpi-savings-rate" class="metric-tile-foot">Rasio simpan: 0%</span>
               </div>
@@ -179,12 +183,12 @@
             </div>
           </div>
 
-          <div class="bento-2col" style="grid-template-columns: 1fr 1.45fr;">
+          <div class="bento-2col bento-reverse">
             <div class="card">
               <div class="card-head">
                 <h3>Proporsi Pengeluaran</h3>
               </div>
-              <div class="chart-box" style="height:230px;">
+              <div class="chart-box chart-box-sm">
                 <canvas id="category-chart"></canvas>
               </div>
             </div>
@@ -206,14 +210,14 @@
           <div class="card">
             <div class="card-head">
               <h3>Buku Kas Detail Siklus Aktif</h3>
-              <div style="display:flex; gap:8px;">
+              <div class="action-cluster">
                 <button id="btn-export-csv" class="btn btn-outline btn-sm">Ekspor CSV</button>
-                <button id="btn-print-report" class="btn btn-outline btn-sm">Cetak Laporan A4</button>
+                <button id="btn-print-report" class="btn btn-outline btn-sm">Cetak A4</button>
               </div>
             </div>
 
             <div class="filter-bar">
-              <input id="ledger-search" type="text" class="input" style="flex:1; min-width:180px;" placeholder="Cari judul atau catatan..." />
+              <input id="ledger-search" type="text" class="input filter-search" placeholder="Cari judul atau catatan..." />
               <select id="ledger-type-filter" class="select">
                 <option value="all">Semua Tipe</option>
                 <option value="expense">Pengeluaran</option>
@@ -238,12 +242,12 @@
               <div class="card-head">
                 <div>
                   <h3 id="cal-month-heading">Kalender Tagihan</h3>
-                  <span style="font-size:11.5px; color:var(--text-muted);">Klik tanggal untuk melihat detail jatuh tempo</span>
+                  <span class="sub-caption">Ketuk tanggal untuk melihat detail jatuh tempo</span>
                 </div>
-                <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                  <button id="btn-show-all-bills" class="btn btn-outline btn-sm hidden">Tampilkan Semua</button>
-                  <button id="btn-generate-bills" class="btn btn-outline btn-sm">Generate Jadwal Rutin</button>
-                  <button id="btn-add-bill-tpl" class="btn btn-primary btn-sm">+ Tagihan Rutin</button>
+                <div class="action-cluster">
+                  <button id="btn-show-all-bills" class="btn btn-outline btn-sm hidden">Semua</button>
+                  <button id="btn-generate-bills" class="btn btn-outline btn-sm">Generate Rutin</button>
+                  <button id="btn-add-bill-tpl" class="btn btn-primary btn-sm">+ Tagihan</button>
                 </div>
               </div>
 
@@ -252,15 +256,15 @@
               </div>
               <div id="calendar-grid" class="cal-grid"></div>
 
-              <div style="display:flex; gap:14px; margin-top:14px; font-size:11.5px; color:var(--text-muted); flex-wrap:wrap;">
-                <span><span class="cal-dot paid" style="display:inline-block; margin-right:5px;"></span>Lunas</span>
-                <span><span class="cal-dot unpaid" style="display:inline-block; margin-right:5px;"></span>Terjadwal</span>
-                <span><span class="cal-dot overdue" style="display:inline-block; margin-right:5px;"></span>Lewat Jatuh Tempo</span>
+              <div class="cal-legend">
+                <span><span class="cal-dot paid"></span>Lunas</span>
+                <span><span class="cal-dot unpaid"></span>Terjadwal</span>
+                <span><span class="cal-dot overdue"></span>Lewat Jatuh Tempo</span>
               </div>
             </div>
 
-            <div>
-              <div class="card" style="margin-bottom:16px;">
+            <div class="stack-col">
+              <div class="card">
                 <div class="card-head">
                   <h3 id="bills-list-heading">Daftar Tagihan Siklus Ini</h3>
                 </div>
@@ -281,22 +285,22 @@
              TAB 4: AMPLOP ANGGARAN & TARGET TABUNGAN
              ================================================================ -->
         <section id="tab-budgets" class="view-pane hidden">
-          <div class="card-head" style="margin-bottom:14px;">
+          <div class="section-head">
             <div>
-              <h3 style="font-size:16px; font-weight:800;">Amplop Anggaran Siklus Aktif</h3>
-              <p style="font-size:12px; color:var(--text-muted);">Klik ikon pensil pada tiap amplop untuk menyesuaikan batas anggaran kapan saja.</p>
+              <h3>Amplop Anggaran Siklus Aktif</h3>
+              <p>Sesuaikan batas pengeluaran tiap pos kapan saja.</p>
             </div>
-            <button id="btn-add-category" class="btn btn-outline btn-sm">+ Kategori Baru</button>
+            <button id="btn-add-category" class="btn btn-outline btn-sm">+ Kategori</button>
           </div>
 
-          <div id="budget-envelopes-grid" class="envelope-grid" style="margin-bottom:26px;"></div>
+          <div id="budget-envelopes-grid" class="envelope-grid section-gap"></div>
 
-          <div class="card-head" style="margin-bottom:14px;">
+          <div class="section-head">
             <div>
-              <h3 style="font-size:16px; font-weight:800;">Target Tabungan Keluarga</h3>
-              <p style="font-size:12px; color:var(--text-muted);">Setor dana atau tarik kembali ke dompet jika ada kebutuhan mendesak.</p>
+              <h3>Target Tabungan Keluarga</h3>
+              <p>Setor dana atau tarik kembali ke dompet saat mendesak.</p>
             </div>
-            <button id="btn-add-goal" class="btn btn-primary btn-sm">+ Target Tabungan</button>
+            <button id="btn-add-goal" class="btn btn-primary btn-sm">+ Target</button>
           </div>
 
           <div id="savings-goals-grid" class="envelope-grid"></div>
@@ -306,13 +310,13 @@
              TAB 5: DOMPET, PENYESUAIAN & PENGATURAN
              ================================================================ -->
         <section id="tab-wallets" class="view-pane hidden">
-          <div class="card-head" style="margin-bottom:12px;">
-            <h3 style="font-size:16px; font-weight:800;">Daftar Dompet & Rekening</h3>
+          <div class="section-head">
+            <h3>Daftar Dompet & Rekening</h3>
             <button id="btn-add-wallet" class="btn btn-primary btn-sm">+ Tambah Dompet</button>
           </div>
           <div id="wallets-grid" class="wallet-grid"></div>
 
-          <div class="bento-2col" style="grid-template-columns: 1fr 1fr;">
+          <div class="bento-2col bento-equal">
             <form id="settings-form" class="card">
               <div class="card-head">
                 <h3>Pengaturan Siklus, Anggota & Privasi</h3>
@@ -323,7 +327,7 @@
               </div>
               <div class="grid-2">
                 <div class="field">
-                  <label class="field-label">Tanggal Awal Siklus Gajian (1–28)</label>
+                  <label class="field-label">Tanggal Awal Gajian (1–28)</label>
                   <input id="set-cycle-day" type="number" min="1" max="28" class="input num" required />
                   <div class="field-hint">Misal: isi 25 jika gajian tiap tgl 25.</div>
                 </div>
@@ -333,12 +337,12 @@
                 </div>
               </div>
               <div class="field">
-                <label class="field-label">Label Anggota Pencatat (Pisahkan dengan koma)</label>
+                <label class="field-label">Label Anggota Pencatat (Pisahkan koma)</label>
                 <input id="set-members" type="text" class="input" placeholder="Suami, Istri, Bersama" />
               </div>
               <div class="grid-2">
                 <div class="field">
-                  <label class="field-label">Kunci PIN Privasi (Saat Cloud Aktif)</label>
+                  <label class="field-label">Kunci PIN Privasi (Cloud)</label>
                   <select id="set-pin-enabled" class="select">
                     <option value="false">Nonaktif (Langsung Buka)</option>
                     <option value="true">Aktif (Minta PIN)</option>
@@ -356,10 +360,10 @@
               <div class="card-head">
                 <h3>Koneksi Database & Manajemen Data</h3>
               </div>
-              <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">
-                Saat ini aplikasi berjalan pada <strong id="settings-mode-label">Mode Demo Lokal</strong>. Anda dapat menghubungkan proyek Supabase Anda untuk sinkronisasi real-time antar HP dan laptop, atau mereset data demo kapan saja.
+              <p class="card-desc">
+                Saat ini aplikasi berjalan pada <strong id="settings-mode-label">Mode Demo Lokal</strong>. Hubungkan proyek Supabase Anda untuk sinkronisasi real-time antar HP dan laptop, atau reset data demo kapan saja.
               </p>
-              <div style="display:flex; flex-direction:column; gap:10px;">
+              <div class="stack-col-sm">
                 <button type="button" id="btn-open-sb-modal" class="btn btn-sage btn-full">Atur URL & Public Key Supabase</button>
                 <button type="button" id="btn-switch-to-demo" class="btn btn-outline btn-full hidden">Kembali ke Mode Demo Lokal</button>
                 <button type="button" id="btn-reset-demo" class="btn btn-danger-outline btn-full">Reset Data Demo ke Kondisi Awal</button>
@@ -377,26 +381,26 @@
     <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
   </button>
 
-  <nav class="mobile-bottom-nav">
+  <nav class="mobile-bottom-nav" aria-label="Navigasi Mobile">
     <button class="mb-nav-btn active" data-tab="overview">
-      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
-      Ringkasan
+      <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+      <span>Ringkasan</span>
     </button>
     <button class="mb-nav-btn" data-tab="ledger">
-      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-      Buku Kas
+      <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      <span>Buku Kas</span>
     </button>
     <button class="mb-nav-btn" data-tab="bills">
-      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      Tagihan
+      <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Tagihan</span>
     </button>
     <button class="mb-nav-btn" data-tab="budgets">
-      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
-      Anggaran
+      <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+      <span>Anggaran</span>
     </button>
     <button class="mb-nav-btn" data-tab="wallets">
-      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4h-4z"/></svg>
-      Dompet
+      <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4h-4z"/></svg>
+      <span>Dompet</span>
     </button>
   </nav>
 
@@ -405,9 +409,10 @@
        ======================================================================== -->
   <div id="drawer-tx" class="drawer-backdrop hidden">
     <div class="drawer-panel">
+      <div class="sheet-handle" aria-hidden="true"></div>
       <div class="modal-top">
         <h3 id="drawer-tx-title">Catat Transaksi Cepat</h3>
-        <button type="button" class="icon-btn" data-close-el="drawer-tx">
+        <button type="button" class="icon-btn" data-close-el="drawer-tx" aria-label="Tutup">
           <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
@@ -432,7 +437,7 @@
             <button type="button" class="chip-btn" data-add-amt="20000">+20rb</button>
             <button type="button" class="chip-btn" data-add-amt="50000">+50rb</button>
             <button type="button" class="chip-btn" data-add-amt="100000">+100rb</button>
-            <button type="button" class="chip-btn" data-add-amt="0" style="color:var(--red);">Reset</button>
+            <button type="button" class="chip-btn chip-reset" data-add-amt="0">Reset</button>
           </div>
         </div>
 
@@ -453,7 +458,7 @@
 
         <div class="field">
           <label class="field-label">Catatan Singkat (Opsional)</label>
-          <input id="tx-title-input" type="text" class="input" placeholder="Misal: Beli sayur & galon (kosongkan = nama kategori)" />
+          <input id="tx-title-input" type="text" class="input" placeholder="Misal: Beli sayur & galon" />
         </div>
 
         <button type="button" id="btn-toggle-tx-optional" class="optional-toggle">▸ Atur tanggal, anggota & sifat pengeluaran</button>
@@ -461,7 +466,7 @@
         <div id="tx-optional-box" class="hidden">
           <div class="field">
             <label class="field-label">Tanggal Transaksi</label>
-            <div style="display:flex; gap:6px;">
+            <div class="date-quick-row">
               <input id="tx-date-input" type="date" class="input" />
               <button type="button" class="btn btn-outline btn-sm" id="btn-tx-today">Hari Ini</button>
               <button type="button" class="btn btn-outline btn-sm" id="btn-tx-yesterday">Kemarin</button>
@@ -487,16 +492,16 @@
           </div>
         </div>
 
-        <div style="display:flex; gap:8px; margin-top:6px;">
-          <button type="submit" id="btn-tx-save" class="btn btn-primary" style="flex:1.4;">Simpan</button>
-          <button type="button" id="btn-tx-save-another" class="btn btn-outline" style="flex:1;">Simpan & Tambah</button>
+        <div class="drawer-footer-actions">
+          <button type="submit" id="btn-tx-save" class="btn btn-primary btn-grow-lg">Simpan</button>
+          <button type="button" id="btn-tx-save-another" class="btn btn-outline btn-grow">Simpan & Tambah</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- ========================================================================
-       MODALS (CYCLE ADJUST, PAY BILL, RECONCILE, SUPABASE, PIN, ETC.)
+       MODALS
        ======================================================================== -->
 
   <!-- Modal: Adjust Cycle / Payday Date -->
@@ -509,10 +514,10 @@
       <div class="field">
         <label class="field-label">Tanggal Awal Siklus Rutin (1–28)</label>
         <input id="adj-cycle-day" type="number" min="1" max="28" class="input num" />
-        <div class="field-hint">Mengubah tanggal awal seluruh siklus bulanan (contoh: 1 untuk kalender biasa, 25 untuk siklus gajian tgl 25).</div>
+        <div class="field-hint">Contoh: 1 untuk kalender biasa, 25 untuk siklus gajian tanggal 25.</div>
       </div>
-      <hr style="border:none; border-top:1px solid var(--line); margin:14px 0;" />
-      <p style="font-size:12.5px; font-weight:700; margin-bottom:8px;">Geser Khusus Siklus Aktif Ini (Opsional)</p>
+      <hr class="modal-divider" />
+      <p class="modal-subtitle-bold">Geser Khusus Siklus Aktif Ini (Opsional)</p>
       <div class="grid-2">
         <div class="field">
           <label class="field-label">Tanggal Mulai Aktual</label>
@@ -523,14 +528,14 @@
           <input id="adj-custom-end" type="date" class="input" />
         </div>
       </div>
-      <div style="display:flex; gap:8px;">
-        <button id="btn-reset-cycle-custom" type="button" class="btn btn-outline" style="flex:1;">Reset Standar</button>
-        <button id="btn-apply-cycle-adjust" type="button" class="btn btn-primary" style="flex:1.4;">Terapkan Siklus</button>
+      <div class="drawer-footer-actions">
+        <button id="btn-reset-cycle-custom" type="button" class="btn btn-outline btn-grow">Reset Standar</button>
+        <button id="btn-apply-cycle-adjust" type="button" class="btn btn-primary btn-grow-lg">Terapkan Siklus</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal: Pay Bill (Flexible Nominal & Date) -->
+  <!-- Modal: Pay Bill -->
   <div id="modal-pay-bill" class="modal-backdrop hidden">
     <div class="modal-dialog">
       <div class="modal-top">
@@ -539,7 +544,7 @@
       </div>
       <form id="pay-bill-form">
         <input type="hidden" id="pb-bill-id" />
-        <p id="pb-bill-title" style="font-size:14px; font-weight:800; margin-bottom:12px;"></p>
+        <p id="pb-bill-title" class="modal-highlight-title"></p>
         <div class="grid-2">
           <div class="field">
             <label class="field-label">Nominal Aktual Dibayar (Rp)</label>
@@ -680,7 +685,7 @@
       <form id="goal-mut-form">
         <input type="hidden" id="gm-goal-id" />
         <input type="hidden" id="gm-direction" />
-        <p id="gm-subtitle" style="font-size:13px; color:var(--text-muted); margin-bottom:12px;"></p>
+        <p id="gm-subtitle" class="modal-desc"></p>
         <div class="grid-2">
           <div class="field">
             <label class="field-label">Nominal (Rp)</label>
@@ -742,7 +747,7 @@
       </div>
       <form id="reconcile-form">
         <input type="hidden" id="rec-wallet-id" />
-        <p id="rec-wallet-info" style="font-size:13px; color:var(--text-muted); margin-bottom:12px;"></p>
+        <p id="rec-wallet-info" class="modal-desc"></p>
         <div class="field">
           <label class="field-label">Saldo Aktual di m-Banking / Dompet Saat Ini (Rp)</label>
           <input id="rec-actual" type="number" required class="input num" />
@@ -766,7 +771,7 @@
         <h3>Hubungkan Supabase Cloud</h3>
         <button class="icon-btn" data-close-el="modal-supabase">×</button>
       </div>
-      <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">
+      <p class="modal-desc">
         Pastikan <code>schema.sql</code> sudah dijalankan di SQL Editor Supabase Anda.
       </p>
       <div class="field">
@@ -782,13 +787,13 @@
   </div>
 
   <!-- Modal: Privacy PIN Lock -->
-  <div id="modal-pin-lock" class="modal-backdrop hidden" style="background:rgba(20,41,35,0.88);">
-    <div class="modal-dialog" style="max-width:360px; text-align:center;">
-      <h3 style="font-size:16px; font-weight:800; margin-bottom:6px;">SakuRumah Terkunci</h3>
-      <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:14px;">Masukkan PIN privasi keluarga untuk membuka catatan.</p>
+  <div id="modal-pin-lock" class="modal-backdrop pin-backdrop hidden">
+    <div class="modal-dialog modal-dialog-sm">
+      <h3 class="pin-title">SakuRumah Terkunci</h3>
+      <p class="pin-desc">Masukkan PIN privasi keluarga untuk membuka catatan.</p>
       <form id="unlock-pin-form">
         <div class="field">
-          <input id="unlock-pin-input" type="password" inputmode="numeric" class="input num" style="text-align:center; font-size:22px; letter-spacing:8px;" placeholder="••••" required />
+          <input id="unlock-pin-input" type="password" inputmode="numeric" class="input num pin-input-field" placeholder="••••" required />
         </div>
         <button type="submit" class="btn btn-primary btn-full">Buka Akses</button>
       </form>
